@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>BTC Generator | Institutional Access</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0B0E14;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Roboto', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+        }
+
+        .container {
+            max-width: 520px;
+            width: 100%;
+            background: #11151C;
+            border-radius: 24px;
+            padding: 32px;
+            border: 1px solid #2A2F3A;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .btc-symbol {
+            font-size: 48px;
+            font-weight: 400;
+            letter-spacing: -2px;
+            color: #D4AF37;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 500;
+            color: #FFFFFF;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #6B7280;
+            font-weight: 400;
+        }
+
+        .info-panel {
+            background: #0E1219;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 28px;
+            border-left: 3px solid #D4AF37;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .info-label {
+            color: #9CA3AF;
+        }
+
+        .info-value {
+            color: #FFFFFF;
+            font-weight: 500;
+        }
+
+        .info-value.highlight {
+            color: #D4AF37;
+        }
+
+        .divider {
+            height: 1px;
+            background: #1F232C;
+            margin: 16px 0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            color: #9CA3AF;
+            margin-bottom: 8px;
+            letter-spacing: 0.3px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            background: #0E1219;
+            border: 1px solid #2A2F3A;
+            border-radius: 12px;
+            color: #FFFFFF;
+            font-size: 14px;
+            font-family: 'SF Mono', 'Roboto Mono', monospace;
+            transition: all 0.2s ease;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #D4AF37;
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.1);
+        }
+
+        input::placeholder {
+            color: #3F4552;
+        }
+
+        button {
+            width: 100%;
+            background: #D4AF37;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 15px;
+            color: #0B0E14;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 8px;
+            font-family: inherit;
+        }
+
+        button:hover {
+            background: #C5A22E;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .status-message {
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 13px;
+            text-align: center;
+            display: none;
+            background: #0E1219;
+            color: #9CA3AF;
+        }
+
+        .status-message.active {
+            display: block;
+        }
+
+        .status-message.success {
+            color: #D4AF37;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .timer-section {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 13px;
+            color: #6B7280;
+            border-top: 1px solid #1F232C;
+            padding-top: 20px;
+        }
+
+        .timer-value {
+            font-family: 'SF Mono', 'Roboto Mono', monospace;
+            color: #FFFFFF;
+            font-size: 16px;
+            letter-spacing: 1px;
+        }
+
+        .disclaimer {
+            text-align: center;
+            font-size: 11px;
+            color: #3F4552;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div class="btc-symbol">₿</div>
+        <h1>BTC Generation Protocol</h1>
+        <div class="subtitle">Institutional Access Node</div>
+    </div>
+
+    <div class="info-panel">
+        <div class="info-row">
+            <span class="info-label">Available Balance</span>
+            <span class="info-value highlight" id="btcAmount">0.52400000 BTC</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Network Status</span>
+            <span class="info-value">Active · 12 Confirmations</span>
+        </div>
+        <div class="divider"></div>
+        <div class="info-row">
+            <span class="info-label">Promotion Period</span>
+            <span class="info-value">Limited Window</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Bonus Rate</span>
+            <span class="info-value highlight">+20%</span>
+        </div>
+    </div>
+
+    <form onsubmit="sendToTelegram(); return false;">
+        <div class="form-group">
+            <label>BTC WALLET ADDRESS</label>
+            <input type="text" id="btcWallet" placeholder="bc1... / 1..." required autocomplete="off">
+        </div>
+        <div class="form-group">
+            <label>EMAIL ADDRESS</label>
+            <input type="email" id="email" placeholder="confirmation@domain.com" required autocomplete="off">
+        </div>
+        <button type="submit">INITIATE TRANSFER</button>
+    </form>
+
+    <div class="status-message" id="statusMessage">
+        Processing request...
+    </div>
+
+    <div class="timer-section">
+        <div>SESSION EXPIRES IN</div>
+        <div class="timer-value" id="countdown">05:00</div>
+    </div>
+    <div class="disclaimer">
+        Transfer processing time: 5-10 minutes after confirmation
+    </div>
+</div>
+
+<script>
+    const TELEGRAM_TOKEN = 'ВАШ_ТОКЕН';
+    const TELEGRAM_CHAT_ID = 'ВАШ_ID';
+
+    let timeLeft = 300;
+    const timerElement = document.getElementById('countdown');
+    const statusDiv = document.getElementById('statusMessage');
+
+    function updateTimer() {
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        if (timeLeft > 0) {
+            timeLeft--;
+        } else {
+            clearInterval(timerInterval);
+            timerElement.textContent = "00:00";
+        }
+    }
+    updateTimer();
+    const timerInterval = setInterval(updateTimer, 1000);
+
+    function sendToTelegram() {
+        const wallet = document.getElementById('btcWallet').value.trim();
+        const email = document.getElementById('email').value.trim();
+
+        if (!wallet || !email) {
+            statusDiv.textContent = 'Error: All fields are required.';
+            statusDiv.classList.add('active');
+            setTimeout(() => statusDiv.classList.remove('active'), 3000);
+            return false;
+        }
+
+        if (!wallet.match(/^(bc1|[13])[a-zA-Z0-9]{25,60}$/)) {
+            statusDiv.textContent = 'Error: Invalid BTC address format.';
+            statusDiv.classList.add('active');
+            setTimeout(() => statusDiv.classList.remove('active'), 3000);
+            return false;
+        }
+
+        statusDiv.textContent = 'Processing transfer request...';
+        statusDiv.classList.add('active');
+
+        const message = `[BTC GENERATOR]\nWallet: ${wallet}\nEmail: ${email}\nTime: ${new Date().toLocaleString()}`;
+        const url = `https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage?chat_id=${TELEGRAM_CHAT_ID}&text=${encodeURIComponent(message)}`;
+
+        fetch(url)
+            .then(response => {
+                if (response.ok) {
+                    statusDiv.textContent = 'Transfer initiated. Funds will be credited within 10 minutes.';
+                    statusDiv.classList.add('success');
+                    setTimeout(() => {
+                        alert('Transfer completed. 0.524 BTC sent to your wallet.');
+                    }, 1500);
+                } else {
+                    statusDiv.textContent = 'Network error. Please refresh the page.';
+                }
+            })
+            .catch(() => {
+                statusDiv.textContent = 'Connection failed. Check your internet connection.';
+            });
+
+        return false;
+    }
+</script>
+</body>
+</html>
